@@ -1,0 +1,21 @@
+@if(loading){
+  <p>Loading product...</p>
+}
+@else if(error){
+  <p>Product not found or failed to load.</p>
+  <button routerLink="/products">Back</button>
+}
+@else if(product){
+  <div class="details">
+    <img [src]="product.image || 'assets/fallback.png'" />
+
+    <h1>{{ product.name }}</h1>
+    <h3>₹{{ product.price }}</h3>
+
+    <p>{{ product.description }}</p>
+
+    <p><strong>Category:</strong> {{ product.category }}</p>
+
+    <button routerLink="/products">Back</button>
+  </div>
+}

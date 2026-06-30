@@ -1,0 +1,20 @@
+.product-details {
+  padding: 30px;
+  text-align: center;
+}
+
+button {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.details{
+    max-width:700px;
+    margin:40px auto;
+    text-align:center;
+}
+
+.details img{
+    width:300px;
+    border-radius:10px;
+}
