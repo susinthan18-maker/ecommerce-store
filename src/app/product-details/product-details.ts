@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { ProductService } from '../services/product';
 import { Product } from '../models/product';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-product-details',
@@ -19,7 +20,8 @@ export class ProductDetailsComponent implements OnInit {
 
   constructor(
     private route: ActivatedRoute,
-    private productService: ProductService
+    private productService: ProductService,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
@@ -52,5 +54,10 @@ export class ProductDetailsComponent implements OnInit {
 
     this.product = found;
     this.loading = false;
+  }
+
+  // ✅ ONLY THIS IS VALID
+  goBack(): void {
+    this.location.back();
   }
 }
